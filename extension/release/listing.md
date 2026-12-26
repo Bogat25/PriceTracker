@@ -10,7 +10,7 @@ Paste these into the three dashboards when they change. The pictures are in `Ext
 
 ## English
 
-Name: `Tesco Price Tracker`
+Name: `Price Tracker`
 
 Summary (Firefox):
 
@@ -21,7 +21,7 @@ Price history on every Tesco Hungary product page, with price alerts by email. F
 Description:
 
 ```
-See whether today's price is really a good one. Tesco Price Tracker shows the price history of a product right on its page on bevasarlas.tesco.hu.
+See whether today's price is really a good one. Price Tracker shows the price history of a product right on its page on bevasarlas.tesco.hu.
 
 PRICE HISTORY
 - Current, lowest, highest and average price, and a chart
@@ -52,7 +52,7 @@ Not affiliated with Tesco.
 
 ## Magyar
 
-Név: `Tesco Price Tracker`
+Név: `Price Tracker`
 
 Összefoglaló (Firefox):
 
@@ -63,7 +63,7 @@ Név: `Tesco Price Tracker`
 Leírás:
 
 ```
-Nézd meg, tényleg jó-e a mai ár. A Tesco Price Tracker a termék oldalán, a bevasarlas.tesco.hu-n mutatja meg az ártörténetet.
+Nézd meg, tényleg jó-e a mai ár. A Price Tracker a termék oldalán, a bevasarlas.tesco.hu-n mutatja meg az ártörténetet.
 
 ÁRTÖRTÉNET
 - Aktuális, legalacsonyabb, legmagasabb és átlagos ár, grafikonnal

@@ -41,7 +41,7 @@ module.exports = {
     log("uploading");
     const form = new FormData();
     form.append("channel", "listed");
-    form.append("upload", new Blob([zip], { type: "application/zip" }), `tesco-price-tracker-${version}.zip`);
+    form.append("upload", new Blob([zip], { type: "application/zip" }), `price-tracker-${version}.zip`);
     const { json: { uuid } } = await request(`${API}/upload/`, { method: "POST", headers: authorization(env), body: form });
     log("waiting for Mozilla's automatic checks");
     const checked = await poll(wait, "The check", async () => {

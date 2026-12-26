@@ -1,6 +1,6 @@
 openapi: 3.0.2
 info:
-  title: Tesco Price Tracker API
+  title: Price Tracker API
   version: "1.0"
   description: API for retrieving tracked Tesco product pricing histories.
 servers:

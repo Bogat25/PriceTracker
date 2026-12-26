@@ -1,136 +1,203 @@
+<div align="center">
+
+<a href="https://price-tracker.gavaller.com"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg"><img src="docs/images/logo-light.svg" alt="Price Tracker logo" width="96"></picture></a>
+
 # Price Tracker
 
-Tracks grocery prices in Hungarian webshops. It collects every product and
-price once a day, keeps the history, links the same product across shops by its
-barcode, and tells you when something you watch gets cheaper.
+**Is today's price really a good one?**<br>
+Daily grocery prices from Hungarian webshops, with full price history, comparison between stores and e-mail alerts.
 
-Live: **https://price-tracker.gavaller.com**
+[![CI](../../actions/workflows/ci.yml/badge.svg?branch=master)](../../actions/workflows/ci.yml)
+[![Stores: Tesco and Auchan](https://img.shields.io/badge/stores-Tesco%20%7C%20Auchan-1553ab?style=flat-square)](docs/stores.md)
+[![Languages: Hungarian and English](https://img.shields.io/badge/language-HU%20%7C%20EN-1553ab?style=flat-square)](https://price-tracker.gavaller.com)
+[![License: BSD 3-Clause](https://img.shields.io/badge/license-BSD%203--Clause-008272?style=flat-square)](LICENSE)
 
-It started as a Tesco-only tracker — which is what the repository, the Keycloak
-realm and the legacy `/api/tesco` route are still named after — and is now
-store-neutral: every store is equal, and any of them can be switched off
-without a redeploy.
+[![Open Price Tracker](https://img.shields.io/badge/Open_Price_Tracker-1553ab?style=for-the-badge)](https://price-tracker.gavaller.com)
+[![Get the browser extension](https://img.shields.io/badge/Get_the_browser_extension-008272?style=for-the-badge)](#browser-extension)
 
----
+<a href="https://price-tracker.gavaller.com"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.webp"><img src="docs/images/home-light.webp" alt="The Price Tracker home page with the search box and today's best discounts" width="900"></picture></a>
 
-## What it tracks today
+</div>
 
-| | |
+Price Tracker collects every product and price from the **Tesco** and **Auchan** webshops once a day. It keeps the history, links the same product in both shops by its barcode, and sends you an e-mail when something you watch gets cheaper. It is free, has no ads, and you only need an account for alerts.
+
+| 43,702 products | 6,048 in both stores | Every day since May 2026 |
+|:---:|:---:|:---:|
+| 26,095 from Tesco and 17,607 from Auchan | matched by barcode | regular, promo and card prices |
+
+<p align="center"><sub>Figures from 2026-12-26. The <a href="https://price-tracker.gavaller.com/statistics">analytics page</a> has today's.</sub></p>
+
+## What you can do with it
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/images/product-light.webp"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/product-dark.webp"><img src="docs/images/product-light.webp" alt="A product page with the best price, a price history chart and the price alert form"></picture></a>
+      <h3>See the real price history</h3>
+      <p>One page for each product, with the best price now, the lowest and highest price so far, and a chart for every store. Regular, promo and loyalty card prices are kept apart.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/images/search-light.webp"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/search-dark.webp"><img src="docs/images/search-light.webp" alt="Search results for coffee with the prices of both stores on each card"></picture></a>
+      <h3>Search by words or by meaning</h3>
+      <p>Search combines exact words with a language model, so typos and descriptions work too. Each result shows the price in every store, the cheapest first.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/images/deals-light.webp"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/deals-dark.webp"><img src="docs/images/deals-light.webp" alt="The deals page with the biggest discounts of the day"></picture></a>
+      <h3>Find today's deals</h3>
+      <p>The biggest discounts of the day from the stores you choose. If you are signed in, you also get suggestions based on the products you watch.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/images/analytics-light.webp"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/analytics-dark.webp"><img src="docs/images/analytics-light.webp" alt="The analytics page comparing Tesco and Auchan by price index and category"></picture></a>
+      <h3>Compare the stores</h3>
+      <p>Which store is cheaper, and in which category? The comparison uses only the products that both stores sell.</p>
+    </td>
+  </tr>
+</table>
+
+<p align="center"><sub>Click any screenshot to see it full size.</sub></p>
+
+**Price alerts** work for one store or for both. Set a target price or a percentage, and you get an e-mail when the price reaches it.
+
+## Browser extension
+
+The extension shows the price history right on the product pages of Tesco Hungary, and you can set an alert there too. It uses the same account and the same alerts as the website.
+
+<div align="center">
+
+[![Chrome](https://img.shields.io/badge/Chrome-1553ab?style=for-the-badge)](https://chromewebstore.google.com/detail/tesco-price-tracker/ogplfheldabgaoplofjndmbgfgpgplba)
+[![Edge](https://img.shields.io/badge/Edge-1553ab?style=for-the-badge)](https://microsoftedge.microsoft.com/addons/detail/tesco-price-tracker/hmackcokbogndgnjhicbkbmefmpmlbin)
+[![Firefox](https://img.shields.io/badge/Firefox-1553ab?style=for-the-badge)](https://addons.mozilla.org/firefox/addon/tesco-price-tracker/)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="ExtensionImages/panel-en-dark.png"><img src="ExtensionImages/panel-en-light.png" alt="The extension panel with price tiles, a price history chart and an alert form" width="800"></picture>
+
+</div>
+
+How to build it and load it from source: [extension/README.md](extension/README.md).
+
+## How it works
+
+```mermaid
+flowchart LR
+    shops["Tesco and Auchan<br>webshops"] -->|once a day| sched["Schedulers<br>one per store"]
+    sched --> mongo[("MongoDB<br>products, prices, alerts")]
+    mongo --> vec["Vectorizer +<br>embedding service"]
+    vec --> qdrant[("Qdrant<br>vectors")]
+    mongo --> api["API"]
+    qdrant --> api
+    api --> web["Website"]
+    api --> ext["Browser extension"]
+    mongo --> alerts["Alert service"]
+    alerts --> mail["E-mail"]
+```
+
+1. **Collect.** Each store has its own scheduler. It reads the whole catalogue once a day and tries again if a day is not complete.
+2. **Link.** The barcode connects the same product in different shops, so one page can show both prices.
+3. **Index.** New and changed products get a vector from `multilingual-e5-small`, which makes search by meaning possible.
+4. **Notify.** The alert service compares the new prices with the alerts and sends the e-mails.
+
+Every store is equal in the code. A store can be switched off without a new deploy, and [adding one](docs/stores.md) means writing an adapter for it.
+
+| Part | Built with |
 |---|---|
-| Stores | Tesco and Auchan |
-| Products | 22,708 Tesco + 15,201 Auchan (2026-09-18) |
-| Linked across both | 6,228, by barcode |
-| History | One snapshot per product per day, since May 2026 |
-| Prices per product | regular, promotional and loyalty-card |
+| Website | Angular, Tailwind CSS, daisyUI, Chart.js, nginx |
+| Services | Python, FastAPI |
+| Data and search | MongoDB, Qdrant, `multilingual-e5-small` |
+| Accounts | Keycloak (OpenID Connect) |
+| Extension | Manifest V3 for Chrome, Edge and Firefox, no framework |
+| Delivery | Docker Compose, GitHub Actions, GHCR, Portainer |
 
-**Features.** Search by words or by meaning (hybrid, Hungarian); a product row
-showing each store's price with the cheapest first; filtering by a category
-vocabulary learned from the products the stores share; price history charts per
-store; price-drop and target-price alerts by e-mail, per store; cross-store
-comparison and per-store statistics; personal recommendations drawn from every
-store you have selected; a Chrome extension that shows the price history on a
-Tesco product page.
+The services, the data model and the daily run are described in [docs/architecture.md](docs/architecture.md).
 
----
+## Development
 
-## How it fits together
-
-```
-  browser / extension
-        |
-  Cloudflare -> tunnel -> YARP gateway -> frontend (nginx + Angular)
-                                             |
-                    +------------------------+------------------------+
-                    |                        |                        |
-                   api               alert-service              vectorizer
-                    |                        |                        |
-                    +---------- MongoDB -----+        Qdrant + embedding-service
-                    |
-       scheduler / auchan-scheduler  ->  the shops, once a day
-```
-
-16 containers in one Portainer stack. The full picture, the data model and the
-daily run are in **[docs/architecture.md](docs/architecture.md)**.
-
----
-
-## Running it locally
-
-Needs Docker and about 4 GB of RAM (the embedding model is the hungry part).
+You need Python 3.12, Node.js 22 and, for the integration tests, Docker.
 
 ```bash
-git clone https://github.com/Bogat25/TescoPriceTracker.git
-cd TescoPriceTracker
-cp .env.example .env          # safe defaults; nothing secret is committed
-docker compose up -d
+git clone https://github.com/Bogat25/PriceTracker.git
+cd PriceTracker
+
+# Services: the unit tests need nothing running
+python -m pip install -r requirements.txt
+python -m pytest -q
+
+# Website
+cd frontend
+npm ci --legacy-peer-deps
+npm test -- --watch=false
+npm run build
+cd ..
+
+# Browser extension: tests, then packages in extension/dist
+node --test tests/*.test.cjs
+node extension/build.js
 ```
 
-The site is then on http://localhost, the API on `/api/prices`.
+<details>
+<summary><b>Integration tests with a real database</b></summary>
+<br>
 
-First run, in order of appearance:
-
-- The **database is empty**. Nothing is on the site until a scrape has run; the
-  schedulers start one on their own schedule, or you can trigger one:
-  ```bash
-  docker compose exec scheduler python -c "from scraper import scraper; scraper.run_scrape()"
-  docker compose exec auchan-scheduler python -c "from stores.auchan import crawler; crawler.run_crawl()"
-  ```
-- **Search has no vectors** until the vectorizer has run after a scrape. Until
-  then search answers from the text index, which is a supported degraded mode,
-  not a failure.
-- **Keycloak** creates its realm on first start; logging in works once it is up.
-- Switching a store off, and rebuilding the category mapping:
-  ```bash
-  docker compose exec api python -m stores.admin list
-  docker compose exec api python -m stores.admin set auchan enabled=false
-  docker compose exec api python -m stores.admin categories
-  ```
-
----
-
-## Tests
+They need a MongoDB and are skipped without one. They use their own database, `tesco_tracker_integration`, and never touch the one in your configuration.
 
 ```bash
-python -m pytest -q                       # 381 unit tests, ~10 s
-cd frontend && npm test -- --watch=false  # 43 Angular tests
+docker run -d --name price-tracker-test-db -p 127.0.0.1:27017:27017 mongo:8
+python -m pytest -q -m integration tests/integration
+docker rm -f price-tracker-test-db
 ```
 
-The unit tests fake every service, so they need nothing running. The
-integration tests need a MongoDB and skip without one:
+</details>
 
-```bash
-docker run -d -p 27017:27017 mongo:8
-python -m pytest -q -m integration tests/integration     # 18 tests
-```
+<details>
+<summary><b>Running the whole stack</b></summary>
+<br>
 
-They seed their own database (`tesco_tracker_integration`) and never touch the
-one the application is configured with. CI runs all three, plus `pip-audit`,
-`npm audit` and Trivy, and publishes a coverage report.
+[`docker-compose.yml`](docker-compose.yml) is the production stack. It runs behind a shared gateway and opens no ports on the host, so `docker compose up` alone does not give you a local website. To run it on its own you need to:
 
-After deploying, `python scripts/api_smoke.py` checks 19 public endpoints
-against the live site.
+- copy `.env.example` to `.env` and use the standalone addresses that its comments give for `TESCO_API_UPSTREAM`, `ALERTS_API_UPSTREAM` and `AUTH_UPSTREAM`
+- create the external networks `public_ingress`, `admin_ingress`, `gavaller-backend-internal` and `tesco-internal`
+- publish a port of the `frontend` service in your own Compose override file
 
----
+The database is empty at first. Products appear after the first daily run, and search by meaning works after the vectorizer has processed them. Until then search uses words only. The commands for operating the stack are in [docs/deployment.md](docs/deployment.md).
+
+</details>
 
 ## Documentation
 
-| Document | Covers |
+| Document | What is in it |
 |---|---|
-| [architecture.md](docs/architecture.md) | Services, data model, the daily run, a request end to end |
-| [stores.md](docs/stores.md) | Adding a store, with Auchan as the worked example; the switches |
-| [deployment.md](docs/deployment.md) | CI, GHCR, Portainer, SecretManager, rollback, runbooks |
-| [security.md](docs/security.md) | Trust boundaries, MongoDB accounts, CORS, the two realms |
-| [semantic-search.md](docs/semantic-search.md) | The model, indexing, fusion, operations |
-| [recommendations.md](docs/recommendations.md) | What gets recommended and why, the scoring, the limits |
-| [search-eval.md](docs/search-eval.md) | Measured search quality and the similarity threshold |
-| [store-spike.md](docs/store-spike.md) | Why Auchan, and why not Penny, Lidl, SPAR or Kifli |
-| [adr/](docs/adr/) | The decisions behind the design, one page each |
-| [upgrade-plan.md](docs/upgrade-plan.md) | The multi-store rebuild, phase by phase |
-| [manual-test-plan.md](docs/manual-test-plan.md) | What a person checks in a browser |
+| [Architecture](docs/architecture.md) | Services, data model, the daily run, the path of a request |
+| [Stores](docs/stores.md) | How to add a store, with Auchan as the example, and the store switches |
+| [Semantic search](docs/semantic-search.md) | The model, indexing, how the two searches are combined |
+| [Search evaluation](docs/search-eval.md) | Measured search quality |
+| [Recommendations](docs/recommendations.md) | What is suggested and why |
+| [Security](docs/security.md) | Trust boundaries, database accounts, sign-in |
+| [Deployment](docs/deployment.md) | CI, images, rollback and runbooks |
+| [Decisions](docs/adr/) | The reasons behind the design, one page each |
+| [Store research](docs/store-spike.md) | Why Auchan was the second store |
+| [Upgrade plan](docs/upgrade-plan.md) | How the Tesco-only version became a multi-store one |
+| [Manual test plan](docs/manual-test-plan.md) | What a person checks in a browser |
+
+<details>
+<summary><b>Why do some names still say "tesco"?</b></summary>
+<br>
+
+The project started as a Tesco-only tracker called Tesco Price Tracker. The product and the repository have a new name, but the images, the database, the sign-in realm, the `/api/tesco` route and the extension's store addresses keep the old one, because running systems and installed extensions depend on them. See [decision 6](docs/adr/0006-store-neutral-naming.md).
+
+</details>
+
+## Authors and licence
+
+Made by [Bogát Bendegúz Gavallér](https://github.com/Bogat25) and Péter Tombor. The code is available under the [BSD 3-Clause licence](LICENSE).
 
 ---
 
-## Licence
+<div align="center">
+<sub>
 
-MIT, see [LICENSE](LICENSE). An independent project for educational purposes;
-not affiliated with Tesco or Auchan.
+[Website](https://price-tracker.gavaller.com) · [Privacy policy](https://price-tracker.gavaller.com/privacy)
+
+Price Tracker is an independent educational project. It is not affiliated with Tesco or Auchan. Product names, pictures and trademarks belong to their owners.
+
+</sub>
+</div>

@@ -1,5 +1,5 @@
 // ============================================
-// ALERTS API MODULE — Tesco Price Tracker
+// ALERTS API MODULE — Price Tracker
 // ============================================
 // Communicates with the alert-service backend.
 // All requests include Bearer token from auth.

@@ -1,4 +1,4 @@
-# Linux development: TescoPriceTracker
+# Linux development: Price Tracker
 
 This checkout uses the shared Linux runner from the sibling `AgentContext`
 repository. Clone it beside this repository, or set `ARKPLUS_LINUX_RUNNER` to

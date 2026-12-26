@@ -1,5 +1,5 @@
 # =============================================================================
-# Tesco Price Tracker — single-source compose file.
+# Price Tracker — single-source compose file.
 # =============================================================================
 # This is the active deployment definition. Do not generate or rely on a
 # secondary compose layer for production; keep service logic here so local

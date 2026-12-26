@@ -1,4 +1,4 @@
-# Tesco Price Tracker extension
+# Price Tracker extension
 
 Shows the price history of a product right on Tesco Hungary's product pages, and lets visitors set price alerts there. It looks like the [Price Tracker website](https://price-tracker.gavaller.com) and uses the same account.
 
