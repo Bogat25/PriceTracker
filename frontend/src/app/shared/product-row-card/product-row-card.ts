@@ -5,7 +5,6 @@ import { Offer, ProductRow, bestPriceKind, rowLink } from '../../services/catalo
 import { StoresService } from '../../services/stores.service';
 import { TranslatePipe } from '../translate.pipe';
 import { storeAccent } from '../store-accent';
-import { ThemeService } from '../../services/theme.service';
 import { StoreImage } from '../store-image/store-image';
 
 /** A product card with one price line per store, cheapest first. */
@@ -82,7 +81,6 @@ import { StoreImage } from '../store-image/store-image';
   `],
 })
 export class ProductRowCard {
-  private readonly theme = inject(ThemeService);
   readonly stores = inject(StoresService);
   readonly row = input.required<ProductRow>();
   readonly link = computed(() => rowLink(this.row()));
@@ -97,6 +95,6 @@ export class ProductRowCard {
   }
 
   accent(id: string): string {
-    return storeAccent(id, this.theme.theme());
+    return storeAccent(id);
   }
 }

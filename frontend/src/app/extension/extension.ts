@@ -129,7 +129,7 @@ import { browsers } from './browsers';
         background: var(--hover-bg);
         border-radius: 50%;
       }
-      /* Only the page body: the header keeps its light text on the dark band. */
+      /* Only the page body: the header has its own text colour on the band. */
       section p {
         color: var(--text-secondary);
         font-size: 15px;
