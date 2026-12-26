@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# deploy.sh — Build, push, and deploy Tesco Price Tracker
+# deploy.sh — Build, push, and deploy Price Tracker
 # =============================================================================
 # Usage:
 #   ./deploy.sh [--skip-extension] [--skip-push] [--skip-deploy]
@@ -56,7 +56,7 @@ BACKEND_IMAGE="ghcr.io/${GHCR_USERNAME}/tescopricetracker:latest"
 FRONTEND_IMAGE="ghcr.io/${GHCR_USERNAME}/tesco-tracker-frontend:latest"
 
 echo "============================================================"
-echo "  Tesco Price Tracker — Deploy"
+echo "  Price Tracker — Deploy"
 echo "  Backend image : $BACKEND_IMAGE"
 echo "  Frontend image: $FRONTEND_IMAGE"
 echo "============================================================"

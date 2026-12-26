@@ -1,11 +1,11 @@
 // ============================================
-// AUTH MODULE — Tesco Price Tracker Extension
+// AUTH MODULE — Price Tracker Extension
 // ============================================
 // Handles authentication via an auth gateway.
 // Works with either deployment:
 //   Production (Gavaller ecosystem):
 //     AUTH_GATEWAY_URL = https://gateway.gavaller.com
-//   Standalone (TescoPriceTracker):
+//   Standalone (this repository):
 //     AUTH_GATEWAY_URL = https://price-tracker.gavaller.com/auth
 //
 // Opens a browser tab → AUTH_GATEWAY_URL/login,
@@ -123,7 +123,7 @@ export async function isLoggedIn() {
 /**
  * Start login via the auth gateway tab flow.
  * Works with both the Gavaller ecosystem gateway (gateway.gavaller.com)
- * and the standalone TescoPriceTracker gateway (price-tracker.gavaller.com/auth).
+ * and the standalone Price Tracker gateway (price-tracker.gavaller.com/auth).
  * 1. Opens a browser tab → AUTH_GATEWAY_URL/login?returnUrl=AUTH_GATEWAY_URL/extension-relay
  * 2. User logs in via Keycloak — handled entirely by the gateway
  * 3. Gateway redirects to AUTH_GATEWAY_URL/extension-done?ext_code=<code>

@@ -25,6 +25,18 @@ names and in the deployment configuration.
 - The repository, the image names and the ClickHouse `tpnc` key keep their
   names for now. They are internal.
 
+## Update, 2026-12-26
+
+The repository is renamed from `TescoPriceTracker` to `PriceTracker`, and the
+browser extension from "Tesco Price Tracker" to "Price Tracker". GitHub
+redirects the old repository address.
+
+The names that running systems depend on stay: the images, containers and
+volumes, the stack, the `tesco_tracker` database, the `tesco-tracker` realm, the
+`/api/tesco` route, the ClickHouse `tpnc` key, and the extension's store
+addresses and Firefox ID. Changing the Firefox ID would create a second add-on
+and leave every installed copy without updates.
+
 ## Consequences
 
 - Both routes are part of the supported surface, and

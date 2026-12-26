@@ -1,5 +1,5 @@
 """
-Structured logging bootstrap for the TescoPriceTracker Python services.
+Structured logging bootstrap for the Price Tracker Python services.
 
 Each service in this repo (alert-service, auth-gateway, backend-api,
 embedding-service, scheduler, scraper) ships its own copy of this file

@@ -1,5 +1,5 @@
 # =============================================================================
-# deploy.ps1 — Build, push, and deploy Tesco Price Tracker (Windows)
+# deploy.ps1 — Build, push, and deploy Price Tracker (Windows)
 # =============================================================================
 # Usage:
 #   .\deploy.ps1 [-SkipExtension] [-SkipPush] [-SkipDeploy]
@@ -56,7 +56,7 @@ $BackendImage  = "ghcr.io/$GhcrUsername/tescopricetracker:latest"
 $FrontendImage = "ghcr.io/$GhcrUsername/tesco-tracker-frontend:latest"
 
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "  Tesco Price Tracker — Deploy (PowerShell)"
+Write-Host "  Price Tracker — Deploy (PowerShell)"
 Write-Host "  Backend image : $BackendImage"
 Write-Host "  Frontend image: $FrontendImage"
 Write-Host "============================================================" -ForegroundColor Cyan

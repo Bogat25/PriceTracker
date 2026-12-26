@@ -1,5 +1,5 @@
 // ============================================
-// BACKGROUND SCRIPT — Tesco Price Tracker
+// BACKGROUND SCRIPT — Price Tracker
 // ============================================
 // Central message broker: handles API calls,
 // authentication, and alert management.
@@ -112,7 +112,7 @@ async function fetchHistory(tpnc) {
       history: data.price_history || { normal: [], discount: [], clubcard: [] },
     };
   } catch (error) {
-    console.error("[TescoPriceTracker] Fetch error:", error);
+    console.error("[PriceTracker] Fetch error:", error);
     throw error;
   }
 }

@@ -127,7 +127,7 @@ async function fetchHistory(tpnc) {
     const response = await browser.runtime.sendMessage({ type: "FETCH_HISTORY", tpnc });
     if (response?.history) return TptHistory.normalize(response.history);
   } catch (error) {
-    console.error("[TescoPriceTracker] Could not load the history:", error);
+    console.error("[PriceTracker] Could not load the history:", error);
   }
   return null;
 }

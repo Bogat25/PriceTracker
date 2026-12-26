@@ -20,8 +20,9 @@ when a price falls.
 
 It is **store-neutral**: Tesco and Auchan are two stores of equal standing, and
 either can be switched off without a redeploy. Tesco came first, which is why
-the repository, the Keycloak realm and the legacy `/api/tesco` route still
-carry that name.
+the images, the database, the Keycloak realm and the legacy `/api/tesco` route
+still carry that name
+([ADR 6](adr/0006-store-neutral-naming.md)).
 
 As of 2026-09-18 it tracks **22,708 Tesco** and **15,201 Auchan** products, of
 which **6,228** are linked across both by barcode.

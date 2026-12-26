@@ -177,6 +177,6 @@ $("header").prepend(brand());
 $("alerts-icon").append(icon("bell"));
 $("website").append(icon("open"));
 $("enabled").checked = stored.extensionEnabled ?? true;
-$("version").textContent = `Tesco Price Tracker ${browser.runtime.getManifest().version}`;
+$("version").textContent = `Price Tracker ${browser.runtime.getManifest().version}`;
 render();
 await showAccount();

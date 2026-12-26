@@ -1,8 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Tesco Price Tracker",
-  "short_name": "TescoTracker",
-  "version": "1.5.0",
+  "name": "Price Tracker",
+  "version": "1.5.1",
   "description": "Track Tesco Hungary price history, get email alerts for price drops and sync your watchlist across browsers. Free, no ads.",
   "author": "Gavallér Bogát Bendegúz",
   "homepage_url": "https://price-tracker.gavaller.com",

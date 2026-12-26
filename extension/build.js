@@ -213,7 +213,7 @@ function build(platform) {
 }
 
 const PLATFORMS = ["chrome", "edge", "firefox"];
-const zipPath = (platform) => path.join(OUT, `tesco-price-tracker-${platform}.zip`);
+const zipPath = (platform) => path.join(OUT, `price-tracker-${platform}.zip`);
 
 module.exports = { PLATFORMS, addresses, build, loadEnv, themeCss, unixLines, zipPath };
 
