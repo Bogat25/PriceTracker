@@ -28,6 +28,9 @@ export class ThemeService {
     effect(() => {
       const root = document.documentElement;
       root.setAttribute('data-theme', this.theme());
+      // The browser bar on phones matches the band at the top of the page.
+      const band = getComputedStyle(root).getPropertyValue('--band-bg').trim();
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', band);
     });
   }
 

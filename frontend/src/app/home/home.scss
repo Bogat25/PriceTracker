@@ -1,8 +1,8 @@
 .comparison-head {
   position: relative;
   isolation: isolate;
-  background: #102942;
-  color: white;
+  background: var(--band-bg);
+  color: var(--band-text);
   border-radius: 12px 12px 0 0;
   padding: clamp(24px, 3cqw, 50px);
   overflow: hidden;
@@ -11,7 +11,7 @@
     position: absolute;
     inset: 0 0 0 47%;
     z-index: -1;
-    background: url('/price-grid.svg') right center/cover;
+    background: var(--band-art) right center/cover;
     mask-image: linear-gradient(to right, transparent, black 55%);
   }
   h1 {
@@ -21,7 +21,7 @@
     line-height: 1.15;
   }
   p {
-    color: #c8d8e7;
+    color: var(--band-muted);
     margin: 9px 0 23px;
     font-size: clamp(15px, 1.42cqw, 19px);
   }
@@ -30,34 +30,34 @@
     align-items: center;
     padding: 5px 5px 5px 16px;
     gap: 11px;
-    background: white;
-    color: #526478;
-    color-scheme: light;
+    background: var(--input-bg);
+    border: 1px solid color-mix(in srgb, var(--band-text) 38%, var(--band-bg));
+    color: var(--text-secondary);
     width: min(660px, 65%);
     border-radius: 8px;
     &:focus-within {
-      outline: 3px solid #6cbdff;
+      outline: 3px solid var(--brand);
       outline-offset: 3px;
     }
   }
   input {
     flex: 1;
     min-width: 0;
-    color: #102942;
+    color: var(--text-primary);
     outline: none;
   }
   input::placeholder {
-    color: #627385;
+    color: var(--text-muted);
   }
   .primary {
     border-radius: 5px;
-    background: #1553ab;
-    color: white;
+    background: var(--brand);
+    color: var(--on-brand);
     padding: 12px 24px;
     font-weight: 600;
     font-size: 15px;
     &:hover {
-      background: #103f82;
+      background: var(--brand-hover);
     }
   }
 }
@@ -65,16 +65,16 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
-  color: #bed1e4;
+  color: var(--band-muted);
   font-size: 13px;
   margin-top: 14px;
   button {
-    color: white;
-    text-decoration: underline #ffffff61;
+    color: var(--band-text);
+    text-decoration: underline color-mix(in srgb, currentColor 38%, transparent);
     text-underline-offset: 4px;
   }
   button:hover {
-    text-decoration-color: white;
+    text-decoration-color: currentColor;
   }
 }
 button {
@@ -503,28 +503,6 @@ dialog {
   }
   .bell {
     width: 34px;
-  }
-}
-
-:host-context([data-theme='dark']) .comparison-head {
-  form {
-    background: #121f30;
-    border: 1px solid #6d8ca9;
-    color: #c2d5ee;
-    color-scheme: dark;
-  }
-  input {
-    color: #f5f9ff;
-  }
-  input::placeholder {
-    color: #c2d5ee;
-  }
-  .primary {
-    background: var(--brand);
-    color: var(--on-brand);
-  }
-  .primary:hover {
-    background: #bcdbff;
   }
 }
 

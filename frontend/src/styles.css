@@ -59,6 +59,13 @@
   --hover-bg: color-mix(in srgb, var(--brand) 8%, var(--surface-card));
   --border-color: color-mix(in srgb, var(--text-primary) 14%, var(--surface-card));
   --brand-hover: color-mix(in srgb, var(--brand) 84%, var(--text-primary));
+  --store-tesco: #2563eb;
+  --store-auchan: #db2777;
+  /* The band at the top of every page. */
+  --band-bg: #dde8f6;
+  --band-text: var(--text-primary);
+  --band-muted: #46586a;
+  --band-art: url('/price-grid-light.svg');
   --shadow-sm: none;
   --shadow-md: 0 6px 20px #06192f12;
   --page-pad: clamp(20px, 2.4vw, 48px);
@@ -83,6 +90,12 @@
   --hover-bg: #263d57;
   --input-bg: #101d2d;
   --shadow-md: 0 12px 32px #0005;
+  --store-tesco: #99c6ff;
+  --store-auchan: #ff99c9;
+  --band-bg: #102942;
+  --band-text: #fff;
+  --band-muted: #c8d8e7;
+  --band-art: url('/price-grid.svg');
 }
 body {
   color: var(--text-primary);
@@ -130,9 +143,9 @@ body {
 /* Shared masthead for the catalogue, tools and account pages. */
 .page-head {
   background:
-    linear-gradient(95deg, #102942 40%, #1029429e),
-    url('/price-grid.svg') right center / auto 200% no-repeat #102942;
-  color: #fff;
+    linear-gradient(95deg, var(--band-bg) 40%, color-mix(in srgb, var(--band-bg) 62%, transparent)),
+    var(--band-art) right center / auto 200% no-repeat var(--band-bg);
+  color: var(--band-text);
   border-radius: 11px;
   padding: clamp(20px, 2.4cqw, 38px);
   margin-bottom: 24px;
@@ -147,14 +160,14 @@ body {
 .page-head p {
   font-size: clamp(14px, 1.3cqw, 17px);
   margin-top: 7px;
-  color: #c8d8e7;
+  color: var(--band-muted);
 }
 .page-head a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .page-head a:hover {
-  color: white;
+  color: var(--band-text);
 }
 .metric-grid {
   display: grid;

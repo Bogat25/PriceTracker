@@ -1,7 +1,7 @@
 /* ── Header ─────────────────────────────────── */
 
 .pl-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
-.pl-crumbs { display: flex; gap: 6px; flex-wrap: wrap; font-size: 13px; color: #c8d8e7; margin-bottom: 4px; }
+.pl-crumbs { display: flex; gap: 6px; flex-wrap: wrap; font-size: 13px; color: var(--band-muted); margin-bottom: 4px; }
 /* ── Search ──────────────────────────────────── */
 .pl-search-wrap {
   position: relative;

@@ -17,7 +17,7 @@
   flex-wrap: wrap;
   gap: 12px;
   font-size: 13px;
-  color: #d7e5f4;
+  color: var(--band-muted);
   span {
     display: block;
   }
@@ -31,17 +31,17 @@ button {
 }
 .refresh {
   gap: 7px;
-  color: white;
-  border: 1px solid #afc8de;
-  background: #193956;
+  color: var(--band-text);
+  border: 1px solid color-mix(in srgb, var(--band-text) 45%, var(--band-bg));
+  background: color-mix(in srgb, var(--band-text) 5%, var(--band-bg));
   &:hover {
-    background: #285074;
+    background: color-mix(in srgb, var(--band-text) 13%, var(--band-bg));
   }
   &:disabled {
     cursor: progress;
   }
   &:focus-visible {
-    outline-color: white;
+    outline-color: var(--band-text);
   }
 }
 .order,
