@@ -98,6 +98,16 @@ nav a,
     justify-content: center;
     padding-inline: 0;
   }
+  /* Without its label a filled button is only a heavy block, so match the other icons. */
+  .bottom .account {
+    margin-top: 3px;
+    background: none;
+    color: var(--text-secondary);
+    &:hover {
+      background: var(--hover-bg);
+      color: var(--brand);
+    }
+  }
 }
 @media (max-width: 1050px) {
   .bottom button.collapse-menu {
